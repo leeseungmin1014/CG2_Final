@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dba361ad057360d4bb5199fe308e3570, type: 3}
+  m_Name: CG2IconSet
+  m_EditorClassIdentifier: Assembly-CSharp::CG2IconSet
+  entries:
+  - key: hp
+    sprite: {fileID: 21300000, guid: 4c7ea57ed86dcba4ea4f525dd24c49b8, type: 3}
+  - key: exp
+    sprite: {fileID: 21300000, guid: fee3c5ded4a90ed4fbca44e07d8bd097, type: 3}
+  - key: coin
+    sprite: {fileID: 21300000, guid: 4b442f28ee6f57d43ae6b74e7e438702, type: 3}
+  - key: damage
+    sprite: {fileID: 21300000, guid: aa99d6049e9cff949a04a06363767f68, type: 3}
+  - key: firerate
+    sprite: {fileID: 21300000, guid: 24370ee9e8689854aa52ba81261c7f0a, type: 3}
+  - key: range
+    sprite: {fileID: 21300000, guid: dbd3cf161259f9c4d8b49145ea30a7a5, type: 3}
+  - key: heal
+    sprite: {fileID: 21300000, guid: badecf24359c81a4c9cc1793db74767e, type: 3}
+  - key: speed
+    sprite: {fileID: 21300000, guid: d4113ba6fb490574ab5f2e59c9ccab07, type: 3}

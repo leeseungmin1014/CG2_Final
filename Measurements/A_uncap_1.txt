@@ -1,0 +1,5 @@
+﻿[28300:17120:1217/041223.795:INFO:CONSOLE:137] "[CG2FIRST] 2632", source: http://127.0.0.1:8081/ (137)
+[28300:17120:1217/041236.617:INFO:CONSOLE:2197] "[CG2METER] 10.0s 적 4마리 동시 사망 → 폭발 4개
+[28300:17120:1217/041246.617:INFO:CONSOLE:2197] "[CG2METER] 20.0s 적 4마리 동시 사망 → 폭발 4개
+[28300:17120:1217/041256.624:INFO:CONSOLE:2197] "[CG2METER] {"condition":"A","frames":5333,"avgFrameMs":5.63,"avgFps":177.7,"p50FrameMs":5.00,"p99FrameMs":8.00,"maxFrameMs":319.00,"maxFrameGcBytes":593,"burstMaxFrameMs":7.00,"burstFrameGcBytes":46014,"avgCpuMs":5.62,"maxCpuMs":318.70,"avgGcBytesPerFrame":772,"maxGcBytes":131704,"firstFrameMs":4687,"screen":"1200x750"}
+[28300:17120:1217/041256.624:INFO:CONSOLE:1237] "[CG2METER] {"condition":"A","frames":5333,"avgFrameMs":5.63,"avgFps":177.7,"p50FrameMs":5.00,"p99FrameMs":8.00,"maxFrameMs":319.00,"maxFrameGcBytes":593,"burstMaxFrameMs":7.00,"burstFrameGcBytes":46014,"avgCpuMs":5.62,"maxCpuMs":318.70,"avgGcBytesPerFrame":772,"maxGcBytes":131704,"firstFrameMs":4687,"screen":"1200x750"}", source: http://127.0.0.1:8081/Build/Web_A_dev.framework.js (1237)
