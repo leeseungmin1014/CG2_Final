@@ -2,8 +2,8 @@
 
 | 항목 | 내용 |
 |---|---|
-| 학번 · 이름 | _(직접 채움)_ |
-| GitHub | _(저장소 주소 — 직접 채움)_ |
+| 학번 · 이름 | 20221006 · 이승민 |
+| GitHub | https://github.com/leeseungmin1014/CG2_Final |
 | 측정 일시 | 2026-12-17 04:06 ~ 04:19 (Web 빌드 18회) |
 | 엔진 | Unity 6000.6.0f1 · URP 2D 17.6.0 · Shader Graph · Linear |
 | 장면 | `Assets/Scenes/SampleScene.unity` (스타터 게임 + 4~12주차 실습 결과) |
@@ -109,9 +109,19 @@
 | `Assets/CG2Auto/Scripts/CG2WebMeter.cs` · `Plugins/WebGL/CG2Meter.jslib` | 빌드 안 측정기 |
 | `Tools/serve_web.py` · `Tools/measure_web.ps1` | Brotli 로컬 서버 · Chrome 측정 1회 |
 
+## Web 화면 · 플레이 영상 · Profiler 그래프
+
+파일은 `Docs/` 폴더에 넣는다. 이 칸의 링크가 그 파일을 가리킨다.
+
+| 무엇 | 파일 |
+|---|---|
+| Web 화면 (Ⓐ 최종) | ![Web 화면](Docs/web_screen.png) |
+| 플레이 영상 | [Docs/play.mp4](Docs/play.mp4) |
+| Profiler 그래프 | ![Profiler](Docs/profiler.png) |
+
 ## 제출 전에 남은 것
 
-- [ ] 학번 · 이름 · GitHub 주소 채우기
+- [x] 학번 · 이름 · GitHub 주소 채우기
 - [ ] Web 화면 캡처 · 플레이 영상 (빌드: `Builds/Web_A_release` → `python Tools/serve_web.py Builds/Web_A_release 8080` → `http://127.0.0.1:8080`)
 - [ ] Profiler 그래프 — 에디터에서 Development 빌드에 Profiler를 붙여 캡처(이 보고서의 수치는 빌드 안 `ProfilerRecorder` 값)
 - [ ] GitHub 공개 저장소에 푸시
