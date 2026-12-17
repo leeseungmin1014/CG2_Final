@@ -132,9 +132,3 @@ Development + Autoconnect Profiler 빌드를 따로 만들어 에디터 Profiler
 
 프레임 제한을 끈 상태에서도 오버레이를 찍어 봤지만, 그 모드에서는 오버레이가 화면 합성 횟수(18 · 14 · 26 fps)를 보여 게임 프레임(표 ②의 180~260 fps)과 맞지 않아 싣지 않았다.
 
-## 제출 전에 남은 것
-
-- [x] 학번 · 이름 · GitHub 주소 채우기
-- [x] Web 화면 캡처 · 플레이 영상
-- [x] Profiler 그래프 → 붙이지 못해 수업 대안(Chrome Frame Rendering Stats)으로 대체. 수치는 빌드 안 `ProfilerRecorder` 값
-- [x] GitHub 공개 저장소에 푸시
