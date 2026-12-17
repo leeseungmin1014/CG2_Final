@@ -43,7 +43,7 @@
 ### 측정 방법
 
 - **장면** — 같은 씬, 로딩 뒤 3초 버리고 **30초** 기록. **10초 · 20초에 살아 있는 적을 한꺼번에 죽여 폭발을 겹치게** 했다(조건마다 같은 난수 시드). 측정 중 플레이어 체력을 채우고 레벨업 창이 시간을 멈추지 못하게 해서 세 조건이 같은 장면을 보게 했다. 실제로 동시에 죽은 적은 3~4마리(프레임 측정 12회 모두 10초 · 20초에 4마리씩, Ⓐ 표준 1회차만 10초에 3마리) — 스포너가 2초마다 1마리씩 내고 플레이어 무기가 계속 잡기 때문에 10마리까지 쌓이지 않았다.
-- **기록기** — 빌드 안의 `CG2WebMeter`(Development 빌드에만 들어감)가 Unity `ProfilerRecorder`로 Profiler와 같은 카운터를 읽는다: 프레임 시간, `Main Thread`, `GC Allocated In Frame`. 끝나면 결과 JSON을 브라우저 콘솔에 남긴다. **Profiler 창을 붙이지는 못했다** — 측정을 배치 모드(에디터 GUI 없음)로 했기 때문이다. 그래서 Profiler 그래프 캡처는 이 보고서에 없다.
+- **기록기** — 빌드 안의 `CG2WebMeter`(Development 빌드에만 들어감)가 Unity `ProfilerRecorder`로 Profiler와 같은 카운터를 읽는다: 프레임 시간, `Main Thread`, `GC Allocated In Frame`. 끝나면 결과 JSON을 브라우저 콘솔에 남긴다. **Profiler 창은 붙이지 못했다** (아래 '제출 자료' 참고) — 대신 수업 안내의 대안인 Chrome Frame Rendering Stats 화면을 실었다.
 - **브라우저** — Chrome 159.0.8154.58, 회마다 **새 프로필(캐시 없음)**, 창 **1280×720** 고정, 위치 (0,0). 캔버스는 960×600 CSS px(배율 1.25 → 1200×750 px). 로컬 서버 `Tools/serve_web.py`(127.0.0.1)로 제공했다 — 네트워크 지연 없음.
 - **조건마다 2회.** 표준 측정(Chrome 기본 = 화면 주사율 59 Hz에 맞춤) 외에, 그 상한에 막혀 차이가 안 보여서 **프레임 제한을 끈 추가 측정**(`--disable-gpu-vsync --disable-frame-rate-limit`)도 2회씩 했다.
 - **크기 · 첫 화면** — 비(非)Development 빌드(Brotli)로 따로 쟀다. 첫 화면 = 주소 이동 시작부터 `createUnityInstance`가 끝날 때(첫 프레임을 그린 뒤)까지 `performance.now()`.
@@ -108,20 +108,33 @@
 | `Assets/CG2Auto/Editor/CG2WebBuild.cs` | 문제 2의 세 조건 × (측정용 · 배포용) Web 빌드 |
 | `Assets/CG2Auto/Scripts/CG2WebMeter.cs` · `Plugins/WebGL/CG2Meter.jslib` | 빌드 안 측정기 |
 | `Tools/serve_web.py` · `Tools/measure_web.ps1` | Brotli 로컬 서버 · Chrome 측정 1회 |
+| `Tools/capture_web.py` · `Tools/capture_fps.py` | Web 화면 · 플레이 GIF · Frame Rendering Stats 캡처 |
 
-## Web 화면 · 플레이 영상 · Profiler 그래프
+## 제출 자료 — Web 화면 · 플레이 영상 · 프레임 그래프
 
-파일은 `Docs/` 폴더에 넣는다. 이 칸의 링크가 그 파일을 가리킨다.
+Ⓐ 최종 배포 빌드(`Builds/Web_A_release`)를 Chrome 1280×720에서 띄워 찍었다 — `Tools/capture_web.py` (Chrome DevTools 프로토콜로 화면을 받고, WASD 입력으로 플레이어를 움직였다).
 
-| 무엇 | 파일 |
-|---|---|
-| Web 화면 (Ⓐ 최종) | ![Web 화면](Docs/web_screen.png) |
-| 플레이 영상 | [Docs/play.mp4](Docs/play.mp4) |
-| Profiler 그래프 | ![Profiler](Docs/profiler.png) |
+**Web 화면** — 횃불 · 가로등의 2D 조명, 벽 기둥의 그림자, 플레이어 발밑 마법진, 총알 빛
+
+![Web 화면](Docs/web_screen.png)
+
+**플레이 영상** (20초 · 480×300 · 10fps GIF)
+
+![플레이 영상](Docs/play.gif)
+
+**Profiler 대신 — Chrome 프레임 렌더링 통계** (수업 안내의 대안: "Profiler가 안 붙으면 Chrome F12 → Show frame rendering stats")
+
+Development + Autoconnect Profiler 빌드를 따로 만들어 에디터 Profiler에 붙이려 했지만, 플레이어가 연결 메시지를 내고도 에디터에 프레임이 한 장도 들어오지 않았다(Build And Run을 쓰지 않고 로컬 서버로 띄웠기 때문으로 보인다). 그래서 측정용 Development 빌드를 Chrome 1280×720에서 띄우고, DevTools 프로토콜로 Frame Rendering Stats 오버레이를 켠 뒤 시작 25초 무렵(10초 폭발 이후)을 찍었다 — `Tools/capture_fps.py`. 세 조건 모두 60.0 fps로, 표 ①과 같다. 화면 가운데 패널은 레벨업 선택 창이다(측정기가 시간 정지만 막는다).
+
+| Ⓐ 최종 | Ⓑ 그림자 끔 | Ⓒ 노멀 맵까지 끔 |
+|---|---|---|
+| ![Ⓐ](Docs/fps_A.png) | ![Ⓑ](Docs/fps_B.png) | ![Ⓒ](Docs/fps_C.png) |
+
+프레임 제한을 끈 상태에서도 오버레이를 찍어 봤지만, 그 모드에서는 오버레이가 화면 합성 횟수(18 · 14 · 26 fps)를 보여 게임 프레임(표 ②의 180~260 fps)과 맞지 않아 싣지 않았다.
 
 ## 제출 전에 남은 것
 
 - [x] 학번 · 이름 · GitHub 주소 채우기
-- [ ] Web 화면 캡처 · 플레이 영상 (빌드: `Builds/Web_A_release` → `python Tools/serve_web.py Builds/Web_A_release 8080` → `http://127.0.0.1:8080`)
-- [ ] Profiler 그래프 — 에디터에서 Development 빌드에 Profiler를 붙여 캡처(이 보고서의 수치는 빌드 안 `ProfilerRecorder` 값)
-- [ ] GitHub 공개 저장소에 푸시
+- [x] Web 화면 캡처 · 플레이 영상
+- [x] Profiler 그래프 → 붙이지 못해 수업 대안(Chrome Frame Rendering Stats)으로 대체. 수치는 빌드 안 `ProfilerRecorder` 값
+- [x] GitHub 공개 저장소에 푸시
